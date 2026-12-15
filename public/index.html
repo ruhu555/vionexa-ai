@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6f8">
+    <title>Vionexa AI - Video Studio</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Vionexa AI home">
+          <span class="brand-mark" aria-hidden="true">V</span>
+          <span>vionexa<span class="brand-light">.ai</span></span>
+        </a>
+        <div class="provider-pill"><span class="status-dot"></span> Powered by Runway</div>
+      </header>
+
+      <main class="workspace">
+        <section class="intro">
+          <p class="eyebrow">AI VIDEO STUDIO</p>
+          <h1>Make an idea move.</h1>
+          <p class="subtitle">Describe a scene. Vionexa turns it into a video.</p>
+        </section>
+
+        <div class="studio-grid">
+          <form id="generation-form" class="control-panel">
+            <label class="field-label" for="prompt">Your prompt</label>
+            <textarea id="prompt" name="prompt" maxlength="1000" required placeholder="A tiny cabin on a snowy mountain at sunrise, warm light glowing through the windows, slow cinematic camera push-in..."></textarea>
+            <div class="prompt-meta">
+              <span>Be specific about the subject, setting, and camera movement.</span>
+              <span id="character-count">0 / 1000</span>
+            </div>
+
+            <div class="settings-row">
+              <label class="setting">
+                <span class="field-label">Format</span>
+                <select id="ratio" name="ratio">
+                  <option value="1280:720">Landscape 16:9</option>
+                  <option value="720:1280">Portrait 9:16</option>
+                </select>
+              </label>
+              <label class="setting">
+                <span class="field-label">Length</span>
+                <select id="duration" name="duration">
+                  <option value="4">4 seconds</option>
+                  <option value="6">6 seconds</option>
+                  <option value="8">8 seconds</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="model-note">
+              <span class="model-icon" aria-hidden="true">✦</span>
+              <span><strong>Gen-4.5</strong><small>Text to video</small></span>
+              <span class="model-tag">RUNWAY</span>
+            </div>
+
+            <p class="credit-note">Generation uses Runway credits from your account.</p>
+            <button id="generate-button" class="generate-button" type="submit">
+              <span aria-hidden="true">✦</span>
+              <span id="button-label">Generate video</span>
+            </button>
+            <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+          </form>
+
+          <section class="preview-panel" aria-labelledby="preview-title">
+            <div class="preview-heading">
+              <div>
+                <p class="eyebrow">YOUR CANVAS</p>
+                <h2 id="preview-title">Video preview</h2>
+              </div>
+              <span id="preview-status" class="preview-status">READY</span>
+            </div>
+            <div id="preview-stage" class="preview-stage">
+              <div id="empty-state" class="empty-state">
+                <div class="play-icon" aria-hidden="true">▶</div>
+                <strong>Your next idea starts here</strong>
+                <span>Write a prompt and generate your first video.</span>
+              </div>
+              <div id="loading-state" class="loading-state" hidden>
+                <div class="loader" aria-hidden="true"></div>
+                <strong id="loading-title">Creating your video</strong>
+                <span id="loading-detail">This can take a few minutes. You can keep this page open.</span>
+              </div>
+              <video id="video-preview" controls playsinline hidden></video>
+            </div>
+            <div id="result-footer" class="result-footer" hidden>
+              <span id="result-caption">Your video is ready.</span>
+              <a id="download-link" class="download-link" href="#" target="_blank" rel="noreferrer">Open video</a>
+            </div>
+          </section>
+        </div>
+        <p id="setup-notice" class="setup-notice" hidden>Runway is not connected yet. Set <code>RUNWAYML_API_SECRET</code> in the server environment and restart the app.</p>
+      </main>
+      <footer class="footer">Your prompt is sent to Runway to create the video. Generated links expire; download anything you want to keep.</footer>
+    </div>
+  </body>
+</html>
