@@ -20,7 +20,7 @@
         <a class="nav-link active" href="#studio">Studio</a>
         <a class="nav-link" href="#how-it-works">How it works</a>
       </nav>
-      <a class="top-cta" href="#studio">Open studio <span aria-hidden="true">↗</span></a>
+      <button class="top-cta" id="auth-button" type="button">Sign in <span aria-hidden="true">↗</span></button>
     </header>
 
     <main id="home">
@@ -47,7 +47,7 @@
         </div>
         <div class="studio-grid">
           <form class="prompt-panel" id="prompt-form">
-            <div class="panel-topline"><span>01 / YOUR PROMPT</span><span class="preview-badge"><span></span> PREVIEW MODE</span></div>
+            <div class="panel-topline"><span>01 / YOUR PROMPT</span><span class="preview-badge" id="provider-badge"><span></span> CONNECTING</span></div>
             <label class="visually-hidden" for="prompt">Describe the video you imagine</label>
             <textarea id="prompt" name="prompt" maxlength="500" placeholder="A lone astronaut discovers a garden growing beneath the surface of Mars..." required></textarea>
             <div class="prompt-footer"><span id="prompt-count">0 / 500</span><button class="text-button" type="button" id="clear-prompt">Clear prompt</button></div>
@@ -57,8 +57,8 @@
               <label class="setting"><span>ASPECT RATIO</span><select name="ratio" id="ratio"><option value="16:9">Landscape · 16:9</option><option value="9:16">Portrait · 9:16</option><option value="1:1">Square · 1:1</option></select></label>
               <label class="setting"><span>CLIP LENGTH</span><select name="duration" id="duration"><option value="5 seconds">5 seconds</option><option value="10 seconds">10 seconds</option><option value="15 seconds">15 seconds</option></select></label>
             </div>
-            <button class="submit-button" type="submit"><span>Prepare a preview</span><span class="button-arrow" aria-hidden="true">↗</span></button>
-            <p class="form-note" id="form-status" role="status" aria-live="polite">Preview mode — video rendering is not connected yet.</p>
+            <button class="submit-button" type="submit"><span>Generate video</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+            <p class="form-note" id="form-status" role="status" aria-live="polite">Sign in to generate a video. Generation uses paid Replicate credits.</p>
           </form>
           <aside class="preview-panel" aria-labelledby="preview-title">
             <div class="panel-topline"><span id="preview-title">YOUR CANVAS</span><span id="canvas-ratio">16:9</span></div>
@@ -67,11 +67,16 @@
               <div class="canvas-placeholder" id="canvas-content"><span class="canvas-icon" aria-hidden="true">✳</span><span>Your next scene<br />starts with a sentence.</span></div>
               <span class="canvas-label">VIONEXA / PREVIEW</span>
             </div>
-            <div class="canvas-foot"><span>YOUR IDEA, AT A GLANCE</span><span>NO RENDER REQUIRED</span></div>
-            <p class="preview-description">Use the preview to shape your concept. Connect a video-generation service to bring it to life.</p>
+            <div class="canvas-foot"><span>YOUR IDEA, AT A GLANCE</span><span>LIVE GENERATION</span></div>
+            <p class="preview-description">Generated videos are returned by Replicate. Configure persistent object storage before using this for long-term media hosting.</p>
           </aside>
         </div>
         <div class="ideas-row"><span class="ideas-label">NEED A SPARK?</span><button class="idea-chip" type="button" data-prompt="A tiny bookstore floating through a sea of clouds at golden hour">A bookstore above the clouds <span aria-hidden="true">↗</span></button><button class="idea-chip" type="button" data-prompt="A slow cinematic shot of wildflowers bending in the wind on a quiet hillside">Wildflowers in the wind <span aria-hidden="true">↗</span></button><button class="idea-chip" type="button" data-prompt="A paper boat sailing through a glowing, miniature city after the rain">A city after the rain <span aria-hidden="true">↗</span></button></div>
+        <section class="history-section" aria-labelledby="history-title">
+          <div class="history-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> YOUR CREATIONS</div><h3 id="history-title">Recent generations</h3></div><button class="text-button" type="button" id="refresh-jobs">Refresh</button></div>
+          <p class="form-note" id="history-status" role="status" aria-live="polite"></p>
+          <div class="job-list" id="job-list"></div>
+        </section>
       </section>
 
       <section class="how-section" id="how-it-works" aria-labelledby="how-title">
@@ -86,5 +91,18 @@
     </main>
 
     <footer class="footer"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>vionexa</span></a><span>BUILT FOR THE IDEAS THAT WON'T SIT STILL.</span><a href="#home">BACK TO TOP ↑</a></footer>
+    <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
+      <form class="auth-form" id="auth-form">
+        <button class="dialog-close" type="button" id="auth-cancel" aria-label="Close sign-in dialog">×</button>
+        <div class="eyebrow"><span class="eyebrow-dot"></span> PRIVATE BETA</div>
+        <h2 id="auth-title">Welcome back.</h2>
+        <p>Enter your studio access password to create and view videos.</p>
+        <input class="visually-hidden" id="studio-username" name="username" type="text" autocomplete="username" value="studio" tabindex="-1" aria-hidden="true" />
+        <label for="access-password">ACCESS PASSWORD</label>
+        <input id="access-password" name="password" type="password" autocomplete="current-password" minlength="16" maxlength="256" required />
+        <button class="submit-button" type="submit"><span>Sign in to Vionexa</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+        <p class="form-note" id="auth-status" role="status" aria-live="polite"></p>
+      </form>
+    </dialog>
   </body>
 </html>

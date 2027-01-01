@@ -1,0 +1,24 @@
+services:
+  vionexa:
+    build: .
+    env_file:
+      - .env
+    environment:
+      PORT: "8000"
+      VIONEXA_HOST: "0.0.0.0"
+      VIONEXA_DATABASE_PATH: /app/data/vionexa.sqlite3
+    ports:
+      - "127.0.0.1:${PORT:-8000}:8000"
+    volumes:
+      - vionexa-data:/app/data
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  vionexa-data:
