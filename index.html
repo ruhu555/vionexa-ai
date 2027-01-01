@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101114" />
+    <meta name="description" content="Shape your next video idea in Vionexa, an AI-powered text-to-video creation studio." />
+    <title>Vionexa — Make an idea move</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Vionexa home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>vionexa</span>
+      </a>
+      <nav class="topnav" aria-label="Main navigation">
+        <a class="nav-link active" href="#studio">Studio</a>
+        <a class="nav-link" href="#how-it-works">How it works</a>
+      </nav>
+      <a class="top-cta" href="#studio">Open studio <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="home">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR IDEAS, IN MOTION</div>
+          <h1 id="hero-title">Make an idea<br /> <span>move.</span></h1>
+          <p>Turn a few words into a whole new world. Start with a prompt, shape the details, and see where your imagination takes you.</p>
+          <a class="hero-link" href="#studio">Create your first concept <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-art" aria-label="Abstract cinematic landscape artwork" role="img">
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <div class="art-sun"></div><div class="art-horizon"></div>
+          <div class="art-caption"><span>CONCEPT 001</span><span>THE QUIET BETWEEN</span></div>
+          <div class="art-play" aria-hidden="true">▶</div>
+        </div>
+        <div class="hero-meta"><span>01 — IMAGINE</span><span>SCROLL TO EXPLORE ↓</span></div>
+      </section>
+
+      <section class="studio-section" id="studio" aria-labelledby="studio-title">
+        <div class="section-heading">
+          <div><div class="eyebrow"><span class="eyebrow-dot"></span> THE CREATIVE STUDIO</div><h2 id="studio-title">Start with a feeling.</h2></div>
+          <p>Your words are the beginning.<br />The rest is yours to shape.</p>
+        </div>
+        <div class="studio-grid">
+          <form class="prompt-panel" id="prompt-form">
+            <div class="panel-topline"><span>01 / YOUR PROMPT</span><span class="preview-badge"><span></span> PREVIEW MODE</span></div>
+            <label class="visually-hidden" for="prompt">Describe the video you imagine</label>
+            <textarea id="prompt" name="prompt" maxlength="500" placeholder="A lone astronaut discovers a garden growing beneath the surface of Mars..." required></textarea>
+            <div class="prompt-footer"><span id="prompt-count">0 / 500</span><button class="text-button" type="button" id="clear-prompt">Clear prompt</button></div>
+            <div class="divider"></div>
+            <div class="controls-heading"><span>02 / SHAPE YOUR SCENE</span><span>MAKE IT YOURS</span></div>
+            <div class="settings-grid">
+              <label class="setting"><span>ASPECT RATIO</span><select name="ratio" id="ratio"><option value="16:9">Landscape · 16:9</option><option value="9:16">Portrait · 9:16</option><option value="1:1">Square · 1:1</option></select></label>
+              <label class="setting"><span>CLIP LENGTH</span><select name="duration" id="duration"><option value="5 seconds">5 seconds</option><option value="10 seconds">10 seconds</option><option value="15 seconds">15 seconds</option></select></label>
+            </div>
+            <button class="submit-button" type="submit"><span>Prepare a preview</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+            <p class="form-note" id="form-status" role="status" aria-live="polite">Preview mode — video rendering is not connected yet.</p>
+          </form>
+          <aside class="preview-panel" aria-labelledby="preview-title">
+            <div class="panel-topline"><span id="preview-title">YOUR CANVAS</span><span id="canvas-ratio">16:9</span></div>
+            <div class="canvas" id="canvas" data-ratio="16:9">
+              <div class="canvas-grain"></div><div class="canvas-glow"></div>
+              <div class="canvas-placeholder" id="canvas-content"><span class="canvas-icon" aria-hidden="true">✳</span><span>Your next scene<br />starts with a sentence.</span></div>
+              <span class="canvas-label">VIONEXA / PREVIEW</span>
+            </div>
+            <div class="canvas-foot"><span>YOUR IDEA, AT A GLANCE</span><span>NO RENDER REQUIRED</span></div>
+            <p class="preview-description">Use the preview to shape your concept. Connect a video-generation service to bring it to life.</p>
+          </aside>
+        </div>
+        <div class="ideas-row"><span class="ideas-label">NEED A SPARK?</span><button class="idea-chip" type="button" data-prompt="A tiny bookstore floating through a sea of clouds at golden hour">A bookstore above the clouds <span aria-hidden="true">↗</span></button><button class="idea-chip" type="button" data-prompt="A slow cinematic shot of wildflowers bending in the wind on a quiet hillside">Wildflowers in the wind <span aria-hidden="true">↗</span></button><button class="idea-chip" type="button" data-prompt="A paper boat sailing through a glowing, miniature city after the rain">A city after the rain <span aria-hidden="true">↗</span></button></div>
+      </section>
+
+      <section class="how-section" id="how-it-works" aria-labelledby="how-title">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> A LITTLE MAGIC, A FEW WORDS</div>
+        <h2 id="how-title">From thought to <span>story.</span></h2>
+        <div class="steps-grid">
+          <article class="step"><span class="step-number">01</span><h3>Picture it</h3><p>Write the moment, the mood, or the world you want to see.</p></article>
+          <article class="step"><span class="step-number">02</span><h3>Shape it</h3><p>Choose a frame and a duration that fit the story in your head.</p></article>
+          <article class="step"><span class="step-number">03</span><h3>Bring it to life</h3><p>Connect your preferred video model when you're ready to render.</p></article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>vionexa</span></a><span>BUILT FOR THE IDEAS THAT WON'T SIT STILL.</span><a href="#home">BACK TO TOP ↑</a></footer>
+  </body>
+</html>
